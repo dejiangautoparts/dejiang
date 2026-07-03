@@ -1,0 +1,36 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "dejiang",
+	"main": "./src/llms-txt-worker/index.ts",
+	"compatibility_date": "2025-10-08",
+	"compatibility_flags": ["nodejs_compat"],
+	"upload_source_maps": true,
+	"observability": {
+		"enabled": true
+	},
+	"assets": {
+		"directory": "./dist/client",
+		"not_found_handling": "single-page-application",
+		"run_worker_first": ["/api", "/api/*", "/llms.txt", "/llms-full.txt"]
+	},
+	"ai": {
+		"binding": "AI"
+	},
+	"kv_namespaces": [
+		{
+			"binding": "ENRICHMENT_CACHE",
+			"id": "fcdb9c0a17de4cc2a782d84c8cbfb3a3"
+		}
+	],
+	"vars": {
+		"MERCHANT_NAME": "DeJiangAutoParts",
+		"MERCHANT_DESCRIPTION": "Professional Steering Wheel Manufacturer | Wholesale & Retail Worldwide Full Model Fit | Carbon/Leather/Alcantara",
+		"STORE_CURRENCY": "USD",
+		"SHIPPING_POLICY": "· Domestic (China Mainland)： Free shipping for all orders. Dispatched within 24 hours. · International： Shipping costs are calculated at checkout based on weight and destination (NOT included in product price). We ship via DHL/FedEx. · Customs & Duties： International buyers are responsible for all import duties, taxes, and customs clearance fees. · Dispatch Time： Orders are processed within 1-3 business days.",
+		"RETURN_POLICY": "· Eligibility： We ONLY accept returns for verified manufacturing defects (e.g., cracks, broken mounts) within 7 days of delivery. · Non-returnable items (Strictly Enforced)： Issues caused by incorrect VIN matching, model year mismatches, improper installation, or normal wear & tear are NOT eligible for return. · Return Shipping： If confirmed as a quality issue, we will cover the return shipping cost (up to $50). For any unauthorized returns, we reserve the right to reject the package.",
+		"SHOPIFY_STORE_DOMAIN": "gzdj.com",
+		"MERCHANT_VERTICAL": "Automobile services",
+		"ENRICHMENT_CACHE_TTL": "3600",
+		"AI_MODEL": "@cf/google/gemma-4-26b-a4b-it"
+	}
+}
